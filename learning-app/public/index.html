@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackForge — Complete Full-Stack Developer Setup &amp; Learning Studio</title>
+  <meta name="description" content="StackForge is a cross-platform full-stack developer auto-installer, starter workspace scaffolder, and interactive coding studio for HTML, CSS, JavaScript, TypeScript, React, Next.js, Angular, Vue, Node.js, Python, Go, Java, C#, PHP, SQL, and Docker." />
+  <meta name="keywords" content="StackForge, full stack developer setup, interactive coding studio, React, Next.js, Node.js, TypeScript, Python, FastAPI, Django, Docker, Kubernetes, Java, C#, Go, PHP, SQL" />
+  <meta property="og:title" content="StackForge — Full-Stack Developer Auto-Setup &amp; Learning Studio" />
+  <meta property="og:description" content="One-click full-stack dev environment setup + live multi-language interactive sandbox for Windows, macOS, and Linux." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/assets/logo.png" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="apple-touch-icon" href="/assets/logo.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="/assets/logo.png" alt="StackForge Logo" class="brand-logo" onerror="this.src='/favicon.svg'" />
+        <div class="brand-text">
+          <h1>StackForge</h1>
+          <p>Full-Stack Studio &amp; Auto-Setup</p>
+        </div>
+        <button id="btn-theme" class="icon-btn" type="button" title="Toggle Dark/Light Theme">◐</button>
+      </div>
+
+      <div class="progress-card">
+        <div class="progress-row">
+          <span>Curriculum Progress</span>
+          <strong id="progress-label">0 / 0</strong>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button id="tab-learn" class="nav-tab active" type="button">Learn</button>
+        <button id="tab-env" class="nav-tab" type="button">Tools</button>
+        <button id="tab-tools" class="nav-tab" type="button">Scaffold &amp; Docs</button>
+      </div>
+
+      <input id="search-input" class="search-input" type="search" placeholder="Search lessons (React, Java, SQL...)" />
+
+      <nav id="curriculum-nav" class="curriculum-nav"></nav>
+    </aside>
+
+    <main class="main-content">
+      <section id="view-learn" class="view active">
+        <header class="lesson-header">
+          <div>
+            <span id="lesson-category" class="pill">Category</span>
+            <h2 id="lesson-title">Select a Lesson</h2>
+            <p id="lesson-summary" class="muted"></p>
+          </div>
+          <div class="header-actions">
+            <button id="btn-bookmark" class="btn btn-secondary" type="button">☆ Bookmark</button>
+            <button id="btn-complete" class="btn btn-secondary" type="button">Mark Completed</button>
+          </div>
+        </header>
+
+        <div class="lesson-grid">
+          <div class="panel">
+            <h3>Key Concepts</h3>
+            <ul id="lesson-keypoints" class="keypoints"></ul>
+
+            <div class="quiz-box" id="quiz-box">
+              <h3>Knowledge Check</h3>
+              <p id="quiz-question"></p>
+              <div id="quiz-options" class="quiz-options"></div>
+              <p id="quiz-feedback" class="quiz-feedback"></p>
+            </div>
+
+            <div class="notes-box">
+              <div class="notes-header">
+                <h3>Study Notes &amp; Voice Dictation</h3>
+                <button id="btn-voice" class="btn btn-ghost" type="button">🎙 Start Voice Notes</button>
+              </div>
+              <p id="voice-status" class="muted">Type notes or click Start Voice Notes for continuous dictation.</p>
+              <textarea id="lesson-notes" class="notes-input" placeholder="Write or dictate notes for this lesson..."></textarea>
+            </div>
+          </div>
+
+          <div class="panel editor-panel">
+            <div class="editor-toolbar">
+              <div class="toolbar-left">
+                <select id="lang-select" class="lang-select" title="Sandbox Language">
+                  <option value="javascript">JavaScript (Node)</option>
+                  <option value="typescript">TypeScript</option>
+                  <option value="html">HTML5 / CSS3</option>
+                  <option value="python">Python</option>
+                  <option value="sql">SQL (SQLite)</option>
+                  <option value="go">Go</option>
+                  <option value="php">PHP</option>
+                  <option value="java">Java</option>
+                  <option value="csharp">C# (.NET 8)</option>
+                  <option value="bash">Bash</option>
+                </select>
+                <span>Live Sandbox</span>
+              </div>
+              <div class="toolbar-right">
+                <button id="btn-reset-code" class="btn btn-ghost" type="button">Reset</button>
+                <button id="btn-run-code" class="btn btn-primary" type="button">Run Code Live</button>
+              </div>
+            </div>
+            <textarea id="code-editor" class="code-editor" spellcheck="false"></textarea>
+            <div class="output-header">
+              <span>Execution Output / Live Preview</span>
+              <span id="run-status" class="muted"></span>
+            </div>
+            <pre id="code-output" class="code-output">Click "Run Code Live" to execute using your installed runtime.</pre>
+            <iframe id="html-preview" class="html-preview hidden" title="HTML Live Preview" sandbox="allow-scripts"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-env" class="view">
+        <header class="lesson-header">
+          <div>
+            <span class="pill accent">Environment &amp; Auto-Setup</span>
+            <h2>Installed Stack, Starters &amp; Report</h2>
+            <p class="muted">Live verification of languages, frameworks, IDEs, databases, and DevOps tools on this system.</p>
+          </div>
+          <div class="header-actions">
+            <button id="btn-reverify" class="btn btn-primary" type="button">Re-Verify All Tools</button>
+          </div>
+        </header>
+
+        <div class="summary-grid" id="summary-grid"></div>
+
+        <div class="panel starter-panel">
+          <h3>Featured Starter Workspaces</h3>
+          <div class="starter-cards">
+            <div class="starter-card">
+              <h4>JS/TS + Node.js + Express + Next.js</h4>
+              <p>Full-stack TypeScript monorepo with Express, Swagger, Mongoose, Next.js 15, React 19, Tailwind &amp; Bootstrap.</p>
+              <button class="btn btn-secondary open-vscode" data-path="templates/js-ts-node-express-nextjs" type="button">Open in VS Code</button>
+            </div>
+            <div class="starter-card">
+              <h4>Databases &amp; Nginx Docker Stack</h4>
+              <p>One-click docker-compose.yml for PostgreSQL 17, MySQL 8.4, MongoDB 8, Redis 7, and Nginx.</p>
+              <button class="btn btn-secondary open-vscode" data-path="templates/databases-docker" type="button">Open in VS Code</button>
+            </div>
+            <div class="starter-card">
+              <h4>Testing Suite (Jest, Cypress, Playwright)</h4>
+              <p>Pre-configured unit &amp; E2E testing workspace ready to run.</p>
+              <button class="btn btn-secondary open-vscode" data-path="templates/testing-suite" type="button">Open in VS Code</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="panel">
+            <h3>Live Runtime Checks</h3>
+            <div id="verify-list" class="verify-list"></div>
+          </div>
+          <div class="panel">
+            <h3>install_report.txt</h3>
+            <pre id="report-text" class="code-output report-pre">Loading install_report.txt...</pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="view-tools" class="view">
+        <header class="lesson-header">
+          <div>
+            <span class="pill accent">Productivity &amp; Reference</span>
+            <h2>Project Scaffolder &amp; Full-Stack Cheat Sheets</h2>
+            <p class="muted">Generate new projects in workspaces/ and look up essential CLI commands fast.</p>
+          </div>
+        </header>
+
+        <div class="lesson-grid">
+          <div class="panel">
+            <h3>One-Click Project Scaffolder</h3>
+            <div class="scaffold-form">
+              <label>Project Name
+                <input id="scaffold-name" class="search-input" type="text" placeholder="my-fullstack-app" />
+              </label>
+              <label>Template Stack
+                <select id="scaffold-template" class="search-input">
+                  <option value="node-express-ts">Node.js + Express + TypeScript</option>
+                  <option value="python-fastapi">Python + FastAPI</option>
+                  <option value="go-api">Go HTTP API</option>
+                  <option value="html-starter">HTML5 + CSS3 Starter</option>
+                </select>
+              </label>
+              <button id="btn-scaffold" class="btn btn-primary" type="button">Create Project in workspaces/</button>
+              <p id="scaffold-result" class="muted"></p>
+            </div>
+
+            <div class="quiz-box">
+              <h3>Bookmarked Lessons</h3>
+              <ul id="bookmarks-list" class="keypoints"></ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Essential Full-Stack Cheat Sheets</h3>
+            <pre class="code-output report-pre">GIT &amp; COLLABORATION
+  git switch -c feat/api      Create and switch branch
+  gh pr create --fill         Open GitHub Pull Request
+  glab mr create --fill       Open GitLab Merge Request
+
+PACKAGE MANAGERS &amp; FRAMEWORKS
+  npx create-next-app@latest  New Next.js + React + Tailwind app
+  npm create vite@latest      New React / Vue / TS Vite app
+  ng new my-app               New Angular workspace
+  nest new my-api             New NestJS backend
+  npx prisma migrate dev      Run Prisma DB migration
+
+DOCKER &amp; KUBERNETES
+  docker compose up -d        Start Postgres, MySQL, Mongo, Redis, Nginx
+  docker ps                   List running containers
+  kubectl get pods -A         List Kubernetes pods
+
+PYTHON / GO / .NET / PHP
+  uvicorn app:app --reload    Run FastAPI dev server
+  python manage.py runserver  Run Django dev server
+  go run .                    Run Go project
+  dotnet new webapi           New ASP.NET Core API
+  composer create-project laravel/laravel my-app</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

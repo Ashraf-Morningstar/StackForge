@@ -1,0 +1,15 @@
+{
+  "name": "fullstack-testing-suite",
+  "version": "1.0.0",
+  "description": "Jest + Cypress + Playwright starter suite",
+  "scripts": {
+    "test:jest": "jest",
+    "test:playwright": "playwright test",
+    "test:cypress": "cypress open"
+  },
+  "devDependencies": {
+    "cypress": "^14.0.0",
+    "jest": "^29.7.0",
+    "playwright": "^1.50.0"
+  }
+}

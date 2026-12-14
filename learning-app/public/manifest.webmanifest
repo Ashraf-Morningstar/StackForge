@@ -1,0 +1,22 @@
+{
+  "name": "StackForge — Full-Stack Learning Studio",
+  "short_name": "StackForge",
+  "description": "Cross-platform full-stack developer environment and interactive multi-language coding studio.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/assets/logo.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,478 @@
+{
+  "categories": [
+    {
+      "id": "core-languages",
+      "title": "1. Core Languages",
+      "description": "HTML, CSS, JavaScript, TypeScript, and SQL fundamentals",
+      "lessons": [
+        {
+          "id": "html-css",
+          "title": "HTML5 & CSS3 Layout",
+          "language": "html",
+          "summary": "Semantic HTML5 markup paired with modern CSS Flexbox and Grid styling.",
+          "keyPoints": [
+            "Use semantic tags (<header>, <main>, <section>, <footer>) for accessibility and SEO.",
+            "CSS Grid handles 2D page layouts; Flexbox excels at 1D alignment.",
+            "Custom properties (--var) keep design tokens consistent."
+          ],
+          "code": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    body { font-family: system-ui; background: #0f172a; color: #f8fafc; padding: 24px; }\n    .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; max-width: 420px; }\n    .badge { display: inline-block; background: #38bdf8; color: #0f172a; padding: 4px 10px; border-radius: 999px; font-weight: 700; font-size: 12px; }\n  </style>\n</head>\n<body>\n  <div class=\"card\">\n    <span class=\"badge\">HTML5 + CSS3</span>\n    <h2>Full-Stack Card</h2>\n    <p>Edit this HTML/CSS and click Run Code Live!</p>\n  </div>\n</body>\n</html>",
+          "quiz": {
+            "question": "Which CSS layout system is designed primarily for two-dimensional rows and columns?",
+            "options": ["CSS Grid", "CSS Float", "Display Inline", "Position Sticky"],
+            "answerIndex": 0,
+            "explanation": "CSS Grid manages both rows and columns simultaneously, while Flexbox handles one axis at a time."
+          }
+        },
+        {
+          "id": "javascript",
+          "title": "JavaScript (ES2024+)",
+          "language": "javascript",
+          "summary": "Modern async/await, array methods, destructuring, and functional data pipelines.",
+          "keyPoints": [
+            "Prefer const by default and let when reassigning.",
+            "Use map, filter, and reduce for immutable transformations.",
+            "Handle asynchronous operations cleanly with async/await and try/catch."
+          ],
+          "code": "const stack = [\n  { name: 'React', layer: 'Frontend', year: 2013 },\n  { name: 'Express', layer: 'Backend', year: 2010 },\n  { name: 'Next.js', layer: 'Full-Stack', year: 2016 }\n];\n\nconst names = stack.map(({ name, layer }) => `${name} (${layer})`);\nconsole.log('Modern JS Stack:', names.join(' -> '));\n\nasync function fetchLesson() {\n  return Promise.resolve({ topic: 'JavaScript ES2024', status: 'Ready' });\n}\n\nfetchLesson().then(data => console.log('Async Result:', JSON.stringify(data)));",
+          "quiz": {
+            "question": "Which array method creates a new array containing only elements that pass a test function?",
+            "options": ["Array.prototype.forEach", "Array.prototype.filter", "Array.prototype.push", "Array.prototype.sort"],
+            "answerIndex": 1,
+            "explanation": "filter() returns a new array of elements where the predicate returns true."
+          }
+        },
+        {
+          "id": "typescript",
+          "title": "TypeScript",
+          "language": "typescript",
+          "summary": "Static typing on top of JavaScript for safer APIs, interfaces, and large codebases.",
+          "keyPoints": [
+            "Interfaces and type aliases catch shape mismatches at compile time.",
+            "Union types and generics make reusable utility functions type-safe.",
+            "Compiles cleanly down to standard JavaScript via tsc."
+          ],
+          "code": "interface CourseModule {\n  id: number;\n  title: string;\n  layer: 'frontend' | 'backend' | 'database';\n}\n\nfunction summarizeModule<T extends CourseModule>(mod: T): string {\n  return `[#${mod.id}] ${mod.title} -> ${mod.layer.toUpperCase()}`;\n}\n\nconst nextModule: CourseModule = {\n  id: 1,\n  title: 'Next.js App Router',\n  layer: 'frontend'\n};\n\nconsole.log(summarizeModule(nextModule));",
+          "quiz": {
+            "question": "When are TypeScript type checks enforced?",
+            "options": ["At compile time before running JavaScript", "Only inside browser DevTools", "Only in SQL databases", "Never automatically"],
+            "answerIndex": 0,
+            "explanation": "TypeScript checks types during compilation/transpilation and erases type annotations in emitted JS."
+          }
+        },
+        {
+          "id": "sql",
+          "title": "SQL (Relational Queries)",
+          "language": "sql",
+          "summary": "Create tables, insert records, and query relational data using SELECT, WHERE, and JOINs.",
+          "keyPoints": [
+            "Primary keys uniquely identify each row; foreign keys link related tables.",
+            "Always parameterize queries in backend code to prevent SQL injection.",
+            "Executed below using an in-memory SQLite engine!"
+          ],
+          "code": "CREATE TABLE developers (id INTEGER PRIMARY KEY, name TEXT, role TEXT);\nINSERT INTO developers (name, role) VALUES ('Ava', 'Full-Stack'), ('Liam', 'Backend'), ('Mia', 'Frontend');\nSELECT id, name, role FROM developers WHERE role != 'Frontend' ORDER BY name;",
+          "quiz": {
+            "question": "Which SQL clause filters rows before grouping or sorting?",
+            "options": ["WHERE", "ORDER BY", "LIMIT", "INSERT"],
+            "answerIndex": 0,
+            "explanation": "WHERE filters individual rows matching a condition."
+          }
+        }
+      ]
+    },
+    {
+      "id": "frontend",
+      "title": "2. Frontend Frameworks",
+      "description": "React, Next.js, Angular, Vue.js, Tailwind CSS, and Bootstrap",
+      "lessons": [
+        {
+          "id": "react-nextjs",
+          "title": "React & Next.js",
+          "language": "javascript",
+          "summary": "Component-based UIs with React hooks and full-stack SSR/App Router with Next.js.",
+          "keyPoints": [
+            "React models UI as a pure function of state and props.",
+            "Next.js adds file-based routing, Server Components, API Route Handlers, and SSR/SSG.",
+            "A complete working starter lives in templates/js-ts-node-express-nextjs/frontend."
+          ],
+          "code": "// Simulated React + Next.js Server Component logic\nfunction LessonCard({ title, framework }) {\n  return `<article><h3>${title}</h3><p>Built with ${framework}</p></article>`;\n}\n\nconst pageHtml = [\n  LessonCard({ title: 'Server Components', framework: 'Next.js 15' }),\n  LessonCard({ title: 'useState & useEffect', framework: 'React 19' })\n].join('\\n');\n\nconsole.log(pageHtml);",
+          "quiz": {
+            "question": "What major capability does Next.js add on top of React?",
+            "options": ["File-system routing, SSR, and backend API routes", "Replacing JavaScript with PHP", "Running MySQL inside CSS", "Removing HTML"],
+            "answerIndex": 0,
+            "explanation": "Next.js is a full-stack React framework supporting SSR, SSG, App Router, and API routes."
+          }
+        },
+        {
+          "id": "angular-vue",
+          "title": "Angular & Vue.js",
+          "language": "javascript",
+          "summary": "Compare Angular's structured TypeScript architecture with Vue's reactive Composition API.",
+          "keyPoints": [
+            "Angular CLI (@angular/cli) provides opinionated DI, RxJS, and TypeScript modules/standalone components.",
+            "Vue.js (create-vue) offers single-file components (.vue) with reactive refs and computed values.",
+            "Both CLI tools are installed globally via npm."
+          ],
+          "code": "// Reactive state concept shared across Angular Signals & Vue refs\nfunction createSignal(initial) {\n  let value = initial;\n  return {\n    get: () => value,\n    set: (next) => { value = next; console.log('Reactive update ->', value); }\n  };\n}\n\nconst count = createSignal(0);\ncount.set(count.get() + 1);\ncount.set(count.get() + 5);",
+          "quiz": {
+            "question": "Which command-line tool scaffolds official Angular projects?",
+            "options": ["ng (@angular/cli)", "pip", "cargo", "composer"],
+            "answerIndex": 0,
+            "explanation": "Angular uses the `ng` CLI from `@angular/cli`."
+          }
+        },
+        {
+          "id": "tailwind-bootstrap",
+          "title": "Tailwind CSS & Bootstrap",
+          "language": "html",
+          "summary": "Utility-first styling with Tailwind CSS and pre-built responsive components with Bootstrap.",
+          "keyPoints": [
+            "Tailwind composes small utility classes (flex, p-4, rounded-xl, bg-slate-900).",
+            "Bootstrap provides ready-to-use grid rows/cols, buttons, modals, and navbars.",
+            "Both work seamlessly inside React, Next.js, Vue, and plain HTML."
+          ],
+          "code": "<!DOCTYPE html>\n<html>\n<head>\n  <style>\n    .flex { display: flex; gap: 12px; } .p-4 { padding: 16px; } .rounded { border-radius: 10px; }\n    .btn { padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; font-weight: 600; }\n    .btn-primary { background: #2563eb; color: white; }\n    .btn-outline { background: transparent; border: 1px solid #38bdf8; color: #38bdf8; }\n    body { background: #0f172a; color: #e2e8f0; font-family: system-ui; }\n  </style>\n</head>\n<body class=\"p-4\">\n  <h3>Tailwind Utility + Bootstrap Component Pattern</h3>\n  <div class=\"flex\">\n    <button class=\"btn btn-primary\">Primary Action</button>\n    <button class=\"btn btn-outline\">Secondary</button>\n  </div>\n</body>\n</html>",
+          "quiz": {
+            "question": "How does Tailwind CSS primarily differ from Bootstrap?",
+            "options": ["Tailwind provides low-level utility classes instead of opinionated component classes", "Tailwind only works with Python", "Bootstrap cannot do responsive grids", "Tailwind has no CSS classes"],
+            "answerIndex": 0,
+            "explanation": "Tailwind focuses on composable utility classes while Bootstrap ships pre-styled components."
+          }
+        }
+      ]
+    },
+    {
+      "id": "backend-frameworks",
+      "title": "3. Backend Frameworks",
+      "description": "Node.js, Express.js, NestJS, Django, FastAPI, Spring Boot, ASP.NET Core, Laravel",
+      "lessons": [
+        {
+          "id": "node-express-nestjs",
+          "title": "Node.js, Express.js & NestJS",
+          "language": "javascript",
+          "summary": "Build fast REST APIs and middleware pipelines with Express.js and modular DI apps with NestJS.",
+          "keyPoints": [
+            "Node.js executes JavaScript on the server using V8 and an event-driven non-blocking I/O loop.",
+            "Express.js uses middleware functions (req, res, next) for routing, auth, and JSON parsing.",
+            "NestJS builds on Express/Fastify with TypeScript decorators and dependency injection."
+          ],
+          "code": "// Express-style middleware pipeline demo\nfunction runMiddlewarePipeline(req, middlewares) {\n  let idx = 0;\n  function next() {\n    const fn = middlewares[idx++];\n    if (fn) fn(req, next);\n  }\n  next();\n}\n\nconst request = { path: '/api/users', user: null };\nrunMiddlewarePipeline(request, [\n  (req, next) => { console.log('1. Logger:', req.path); next(); },\n  (req, next) => { req.user = { id: 42, role: 'admin' }; console.log('2. Auth attached user'); next(); },\n  (req) => { console.log('3. Route Handler response:', JSON.stringify(req)); }\n]);",
+          "quiz": {
+            "question": "In Express.js middleware, what does calling `next()` do?",
+            "options": ["Passes control to the next middleware or route handler", "Restarts the Node.js server", "Deletes the database", "Closes the browser tab"],
+            "answerIndex": 0,
+            "explanation": "Calling next() hands execution to the next middleware function in the stack."
+          }
+        },
+        {
+          "id": "django-fastapi",
+          "title": "Django & FastAPI (Python)",
+          "language": "python",
+          "summary": "Batteries-included web apps with Django vs high-speed typed APIs with FastAPI.",
+          "keyPoints": [
+            "Django ships ORM, Admin panel, Auth, and migrations out of the box.",
+            "FastAPI uses Python type hints for automatic validation and OpenAPI/Swagger docs.",
+            "Starter file available in templates/python-fastapi-django/app.py."
+          ],
+          "code": "import fastapi\nimport django\n\nprint('FastAPI version:', fastapi.__version__)\nprint('Django version:', django.get_version())\n\ndef endpoint_handler(user_id: int) -> dict:\n    return {'user_id': user_id, 'framework': 'FastAPI', 'status': 'ok'}\n\nprint('Sample API JSON:', endpoint_handler(7))",
+          "quiz": {
+            "question": "Which Python framework automatically generates interactive OpenAPI/Swagger docs from type annotations?",
+            "options": ["FastAPI", "Tkinter", "PyGame", "NumPy"],
+            "answerIndex": 0,
+            "explanation": "FastAPI inspects Python type hints + Pydantic models to auto-generate OpenAPI docs."
+          }
+        },
+        {
+          "id": "spring-aspnet-laravel",
+          "title": "Spring Boot, ASP.NET Core & Laravel",
+          "language": "php",
+          "summary": "Enterprise and MVC backends in Java (Spring Boot), C# (ASP.NET Core), and PHP (Laravel).",
+          "keyPoints": [
+            "Spring Boot simplifies Java microservices with embedded Tomcat and auto-configuration.",
+            "ASP.NET Core provides high-throughput C# APIs via `dotnet new webapi`.",
+            "Laravel brings expressive routing, Eloquent ORM, and Artisan CLI to PHP."
+          ],
+          "code": "<?php\n// PHP 8.4 + Laravel-style associative route/controller demo\n$routes = [\n    '/api/status' => fn() => ['framework' => 'Laravel / PHP', 'php' => PHP_VERSION, 'ok' => true],\n];\n\n$response = $routes['/api/status']();\necho json_encode($response, JSON_PRETTY_PRINT) . PHP_EOL;\n",
+          "quiz": {
+            "question": "Which CLI command creates a new ASP.NET Core Web API project?",
+            "options": ["dotnet new webapi", "npm init react-app", "pip install aspnet", "git init api"],
+            "answerIndex": 0,
+            "explanation": "The .NET SDK CLI scaffolds ASP.NET Core projects with `dotnet new webapi`."
+          }
+        }
+      ]
+    },
+    {
+      "id": "databases-orms",
+      "title": "4. Databases & ORMs",
+      "description": "PostgreSQL, MySQL, MongoDB, Redis, Prisma, and Mongoose",
+      "lessons": [
+        {
+          "id": "postgres-mysql-mongo-redis",
+          "title": "PostgreSQL, MySQL, MongoDB & Redis",
+          "language": "sql",
+          "summary": "Choose between relational ACID stores (Postgres/MySQL), document stores (MongoDB), and in-memory cache (Redis).",
+          "keyPoints": [
+            "PostgreSQL & MySQL store structured tables with joins and ACID transactions.",
+            "MongoDB stores flexible JSON-like BSON documents.",
+            "Redis acts as an ultra-fast in-memory key-value cache, session store, and pub/sub broker.",
+            "Run all 4 together locally using templates/databases-docker/docker-compose.yml!"
+          ],
+          "code": "CREATE TABLE products (id INTEGER PRIMARY KEY, sku TEXT UNIQUE, price_cents INTEGER);\nINSERT INTO products (sku, price_cents) VALUES ('PRO-100', 2900), ('STARTER-01', 900);\nSELECT sku, printf('$%.2f', price_cents / 100.0) AS price FROM products ORDER BY price_cents DESC;",
+          "quiz": {
+            "question": "Which database is primarily used as an ultra-fast in-memory cache and message broker?",
+            "options": ["Redis", "PostgreSQL", "MySQL", "SQLite"],
+            "answerIndex": 0,
+            "explanation": "Redis keeps data in RAM for sub-millisecond reads, caching, rate limiting, and queues."
+          }
+        },
+        {
+          "id": "prisma-mongoose",
+          "title": "Prisma & Mongoose ORMs",
+          "language": "javascript",
+          "summary": "Type-safe SQL database access with Prisma and schema-based MongoDB modeling with Mongoose.",
+          "keyPoints": [
+            "Prisma generates a fully typed client from schema.prisma and manages SQL migrations.",
+            "Mongoose defines schemas, validation, and hooks over MongoDB collections.",
+            "Both reduce boilerplate and prevent malformed queries."
+          ],
+          "code": "// Conceptual Prisma & Mongoose usage pattern\nconst prismaSchema = `\nmodel User {\n  id    Int     @id @default(autoincrement())\n  email String  @unique\n  posts Post[]\n}`;\n\nconst mongoosePattern = {\n  schema: { email: { type: 'String', required: true, unique: true }, createdAt: 'Date' }\n};\n\nconsole.log('Prisma Schema:\\n' + prismaSchema);\nconsole.log('\\nMongoose Model Config:', JSON.stringify(mongoosePattern));",
+          "quiz": {
+            "question": "Which database type is Mongoose specifically built for?",
+            "options": ["MongoDB", "PostgreSQL", "Redis", "SQLite"],
+            "answerIndex": 0,
+            "explanation": "Mongoose is an Object Data Modeling (ODM) library for MongoDB and Node.js."
+          }
+        }
+      ]
+    },
+    {
+      "id": "ides-editors",
+      "title": "5. IDEs & Code Editors",
+      "description": "VS Code, WebStorm, IntelliJ IDEA, PyCharm, and Cursor",
+      "lessons": [
+        {
+          "id": "ides-workflow",
+          "title": "VS Code, Cursor & JetBrains Suite",
+          "language": "bash",
+          "summary": "Configure editors, integrated terminals, debuggers, and language extensions for peak productivity.",
+          "keyPoints": [
+            "VS Code & Cursor provide lightweight editing with rich extensions (ESLint, Prettier, Tailwind, Python, Go, Docker).",
+            "JetBrains Toolbox manages WebStorm (JS/TS), IntelliJ IDEA (Java/Spring), and PyCharm (Python/Django).",
+            "Use the 'Open Starter in VS Code' button in the Environment tab to launch projects directly."
+          ],
+          "code": "echo \"Installed Editors Check:\"\nfor tool in code cursor; do\n  if command -v $tool >/dev/null 2>&1; then\n    echo \"  [READY] $tool\"\n  else\n    echo \"  [CHECK PATH] $tool\"\n  fi\ndone",
+          "quiz": {
+            "question": "Which JetBrains IDE specializes in Java and Spring Boot development?",
+            "options": ["IntelliJ IDEA", "PyCharm", "Notepad", "Postman"],
+            "answerIndex": 0,
+            "explanation": "IntelliJ IDEA is JetBrains' flagship Java/Kotlin/JVM IDE."
+          }
+        }
+      ]
+    },
+    {
+      "id": "vcs",
+      "title": "6. Version Control",
+      "description": "Git, GitHub, GitLab, and Bitbucket workflows",
+      "lessons": [
+        {
+          "id": "git-workflows",
+          "title": "Git, GitHub, GitLab & Bitbucket",
+          "language": "bash",
+          "summary": "Branching, committing, pull requests, and collaborating across GitHub, GitLab, and Bitbucket.",
+          "keyPoints": [
+            "Git tracks snapshots locally (`git init`, `git add`, `git commit`, `git switch -c feature`).",
+            "GitHub (`gh`), GitLab (`glab`), and Bitbucket host remotes and pull/merge requests.",
+            "Never commit `.env` secrets or `node_modules`—always maintain `.gitignore`."
+          ],
+          "code": "git --version\necho \"Common Full-Stack Git Flow:\"\necho \"1. git switch -c feat/auth\"\necho \"2. git add . && git commit -m 'Add JWT auth'\"\necho \"3. git push -u origin feat/auth\"\necho \"4. gh pr create --fill\"",
+          "quiz": {
+            "question": "Which Git command creates and switches to a new branch in one step?",
+            "options": ["git switch -c my-branch", "git delete my-branch", "git status -c", "git clone --branch-only"],
+            "answerIndex": 0,
+            "explanation": "`git switch -c <name>` (or `git checkout -b <name>`) creates and switches to the branch."
+          }
+        }
+      ]
+    },
+    {
+      "id": "api-testing",
+      "title": "7. API & Testing Tools",
+      "description": "Postman, Insomnia, Swagger, Jest, Cypress, and Playwright",
+      "lessons": [
+        {
+          "id": "api-docs-testing",
+          "title": "Postman, Insomnia & Swagger",
+          "language": "javascript",
+          "summary": "Design, document, and test REST & GraphQL APIs with OpenAPI/Swagger, Postman, and Insomnia.",
+          "keyPoints": [
+            "Swagger / OpenAPI describes endpoints, schemas, and status codes in interactive web docs.",
+            "Postman and Insomnia save request collections, bearer tokens, and environment variables.",
+            "Our Express starter serves live Swagger UI at /api-docs."
+          ],
+          "code": "const openApiDoc = {\n  openapi: '3.0.0',\n  info: { title: 'Users API', version: '1.0.0' },\n  paths: {\n    '/api/health': { get: { summary: 'Health check', responses: { '200': { description: 'OK' } } } }\n  }\n};\nconsole.log(JSON.stringify(openApiDoc, null, 2));",
+          "quiz": {
+            "question": "What specification format powers Swagger UI?",
+            "options": ["OpenAPI (YAML/JSON)", "CSS Grid", "SVG", "Dockerfile"],
+            "answerIndex": 0,
+            "explanation": "Swagger UI renders interactive documentation directly from an OpenAPI specification."
+          }
+        },
+        {
+          "id": "jest-cypress-playwright",
+          "title": "Jest, Cypress & Playwright",
+          "language": "javascript",
+          "summary": "Unit testing with Jest and end-to-end browser automation with Cypress and Playwright.",
+          "keyPoints": [
+            "Jest runs fast unit and integration tests with built-in mocking and assertions.",
+            "Playwright automates Chromium, Firefox, and WebKit for cross-browser E2E testing.",
+            "Cypress provides interactive time-travel debugging in the browser."
+          ],
+          "code": "// Minimal Jest-style test runner demonstration\nfunction expect(actual) {\n  return {\n    toBe(expected) {\n      if (actual !== expected) throw new Error(`Expected ${expected}, got ${actual}`);\n      console.log(`PASS: ${actual} === ${expected}`);\n    }\n  };\n}\n\nconst sum = (a, b) => a + b;\nexpect(sum(10, 15)).toBe(25);",
+          "quiz": {
+            "question": "Which testing tool supports multi-browser E2E testing across Chromium, Firefox, and WebKit?",
+            "options": ["Playwright", "Nodemon", "Prettier", "Tailwind"],
+            "answerIndex": 0,
+            "explanation": "Playwright drives Chromium, Firefox, and WebKit out of the box."
+          }
+        }
+      ]
+    },
+    {
+      "id": "devops-cloud",
+      "title": "8. DevOps & Cloud",
+      "description": "Docker, Kubernetes, Nginx, Linux, AWS, Vercel, Netlify, GitHub Actions",
+      "lessons": [
+        {
+          "id": "docker-k8s-nginx",
+          "title": "Docker, Kubernetes & Nginx",
+          "language": "bash",
+          "summary": "Containerize apps with Docker, orchestrate clusters with Kubernetes, and reverse-proxy traffic with Nginx.",
+          "keyPoints": [
+            "Docker packages code + runtime into reproducible containers via Dockerfile & docker-compose.yml.",
+            "Kubernetes (`kubectl`) schedules, scales, and self-heals container pods.",
+            "Nginx serves static assets, terminates SSL/TLS, and load-balances backend APIs."
+          ],
+          "code": "echo \"Checking installed container & proxy CLIs:\"\ndocker --version 2>/dev/null || echo \"docker not in PATH\"\nkubectl version --client 2>/dev/null || echo \"kubectl not in PATH\"",
+          "quiz": {
+            "question": "Which file defines multi-container local services such as app + Postgres + Redis?",
+            "options": ["docker-compose.yml", "package-lock.json", "tsconfig.json", ".gitignore"],
+            "answerIndex": 0,
+            "explanation": "docker-compose.yml orchestrates multiple local Docker containers and networks."
+          }
+        },
+        {
+          "id": "cloud-cicd",
+          "title": "AWS, Vercel, Netlify & GitHub Actions",
+          "language": "bash",
+          "summary": "Automate tests on push with GitHub Actions and deploy frontends/backends to Vercel, Netlify, and AWS.",
+          "keyPoints": [
+            "Vercel & Netlify specialize in zero-config Next.js/React/static edge deployments.",
+            "AWS provides EC2, S3, RDS, Lambda, and ECS via AWS CLI.",
+            "GitHub Actions runs CI/CD pipelines from `.github/workflows/*.yml`."
+          ],
+          "code": "echo \"Sample GitHub Actions CI Workflow -> templates/github-actions/ci.yml\"\necho \"Vercel deploy command: vercel --prod\"\necho \"Netlify deploy command: netlify deploy --prod\"",
+          "quiz": {
+            "question": "Where are GitHub Actions workflow YAML files stored in a repository?",
+            "options": [".github/workflows/", "node_modules/.actions/", "src/actions/", "/etc/github/"],
+            "answerIndex": 0,
+            "explanation": "GitHub automatically discovers workflow YAML files inside `.github/workflows/`."
+          }
+        }
+      ]
+    },
+    {
+      "id": "package-managers",
+      "title": "9. Package Managers & Build",
+      "description": "npm, yarn, pnpm, Vite, and Webpack",
+      "lessons": [
+        {
+          "id": "npm-yarn-pnpm-vite-webpack",
+          "title": "npm, yarn, pnpm, Vite & Webpack",
+          "language": "bash",
+          "summary": "Manage dependencies efficiently and bundle modern web apps with Vite and Webpack.",
+          "keyPoints": [
+            "npm ships with Node.js; yarn and pnpm offer faster installs and strict dependency resolution.",
+            "Vite uses native ES modules + esbuild for near-instant dev server startup and HMR.",
+            "Webpack bundles complex assets with customizable loaders and plugins."
+          ],
+          "code": "echo \"Node: $(node -v)\"\necho \"npm:  $(npm -v)\"\nyarn -v 2>/dev/null && echo \"yarn installed\" || echo \"yarn check\"\npnpm -v 2>/dev/null && echo \"pnpm installed\" || echo \"pnpm check\"",
+          "quiz": {
+            "question": "Why is Vite significantly faster than legacy bundlers during local development?",
+            "options": ["It serves source files over native ES modules without bundling everything upfront", "It disables CSS", "It compiles Python into PHP", "It runs inside SQL"],
+            "answerIndex": 0,
+            "explanation": "Vite serves ESM modules on demand during dev and pre-bundles dependencies with esbuild."
+          }
+        }
+      ]
+    },
+    {
+      "id": "backend-languages",
+      "title": "10. Backend Language Options",
+      "description": "Python, Java, C#, Go (Golang), and PHP",
+      "lessons": [
+        {
+          "id": "python-go",
+          "title": "Python & Go (Golang)",
+          "language": "go",
+          "summary": "Rapid readability with Python vs compiled concurrency and single-binary performance with Go.",
+          "keyPoints": [
+            "Python powers Django/FastAPI backends, automation, and AI/ML pipelines.",
+            "Go compiles to fast native binaries with lightweight goroutines and channels.",
+            "Run the live Go snippet below right now!"
+          ],
+          "code": "package main\n\nimport (\n\t\"fmt\"\n\t\"runtime\"\n)\n\nfunc main() {\n\tfmt.Printf(\"Hello from Go %s on %s/%s!\\n\", runtime.Version(), runtime.GOOS, runtime.GOARCH)\n\tlangs := []string{\"Python\", \"Java\", \"C#\", \"Go\", \"PHP\"}\n\tfmt.Println(\"Backend options:\", langs)\n}",
+          "quiz": {
+            "question": "What concurrency primitive makes Go famous for scalable network services?",
+            "options": ["Goroutines & Channels", "CSS Animations", "SQL Triggers", "HTML Iframes"],
+            "answerIndex": 0,
+            "explanation": "Goroutines are lightweight green threads coordinated safely via channels."
+          }
+        },
+        {
+          "id": "java-csharp-php",
+          "title": "Java, C# & PHP",
+          "language": "php",
+          "summary": "Compare JVM enterprise backends (Java), .NET Core (C#), and modern PHP 8.4.",
+          "keyPoints": [
+            "Java + Spring Boot dominates large enterprise distributed systems.",
+            "C# + .NET 8 SDK offers strong typing, LINQ, and high-performance Kestrel servers.",
+            "PHP 8.4 + Composer + Laravel powers millions of web apps rapidly."
+          ],
+          "code": "<?php\n$runtimes = ['Java' => 'Spring Boot', 'C#' => 'ASP.NET Core', 'PHP' => 'Laravel'];\nforeach ($runtimes as $lang => $fw) {\n    echo \"$lang -> $fw\\n\";\n}\n",
+          "quiz": {
+            "question": "Which tool is the standard dependency manager for PHP?",
+            "options": ["Composer", "Pip", "Cargo", "Maven"],
+            "answerIndex": 0,
+            "explanation": "Composer manages PHP packages and autoloading via composer.json."
+          }
+        }
+      ]
+    },
+    {
+      "id": "server-terminal",
+      "title": "11. Server & Terminal",
+      "description": "Bash / Shell Scripting & Linux CLI essentials",
+      "lessons": [
+        {
+          "id": "bash-scripting",
+          "title": "Bash & Shell Scripting",
+          "language": "bash",
+          "summary": "Automate builds, inspect servers, pipe logs, and write resilient shell scripts.",
+          "keyPoints": [
+            "Start scripts with `#!/usr/bin/env bash` and `set -euo pipefail`.",
+            "Master `grep`, `curl`, `ps`, `chmod`, pipes `|`, and environment variables.",
+            "Executed below using Git Bash!"
+          ],
+          "code": "#!/usr/bin/env bash\nset -euo pipefail\necho \"User: $(whoami)\"\necho \"Working dir: $(pwd)\"\necho \"Date: $(date)\"\nfor step in \"Build\" \"Test\" \"Deploy\"; do\n  echo \" -> Pipeline stage: $step\"\ndone",
+          "quiz": {
+            "question": "What does `set -e` do in a Bash script?",
+            "options": ["Exits immediately if any command returns a non-zero status", "Echoes every password", "Deletes temporary files", "Runs commands in reverse"],
+            "answerIndex": 0,
+            "explanation": "`set -e` (errexit) stops script execution when a command fails."
+          }
+        }
+      ]
+    }
+  ]
+}

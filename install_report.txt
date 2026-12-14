@@ -1,0 +1,199 @@
+﻿================================================================================
+  FULL-STACK DEVELOPER AUTO-INSTALLER REPORT
+  Generated: 2026-12-14 23:57:04
+  Admin Mode: False
+  Workspace: C:\Users\Admin\Desktop\Learnng\Install
+================================================================================
+
+SUMMARY:
+  - Newly Installed       : 2
+  - Already Installed     : 47
+  - Web / Cloud Platforms : 2
+  - Not Installed / Skip  : 9
+  - Errors                : 1
+
+AUTO-FIXES APPLIED:
+  * CurrentUser ExecutionPolicy already RemoteSigned
+  * Added C:\Users\Admin\Desktop\Learnng\Install\tools\jdk-21\bin to User PATH
+  * Installed portable Microsoft OpenJDK 21 in user-space (C:\Users\Admin\Desktop\Learnng\Install\tools\jdk-21) without requiring Admin
+
+--------------------------------------------------------------------------------
+1. NEWLY INSTALLED
+--------------------------------------------------------------------------------
+  [Backend Runtimes] Java (JDK 21) | Path: C:\Users\Admin\Desktop\Learnng\Install\tools\jdk-21\bin\javac.exe
+      -> Installed portable Microsoft OpenJDK 21
+  [IDEs & Editors] VS Code Full-Stack Extensions
+      -> Verified 15 extensions (newly added: 0)
+
+--------------------------------------------------------------------------------
+2. ALREADY INSTALLED & VERIFIED
+--------------------------------------------------------------------------------
+  [Backend Runtimes] Node.js | Path: C:\Program Files\nodejs\node.exe
+      -> Detected locally
+  [Backend Runtimes] Python | Path: C:\Users\Admin\AppData\Local\Programs\Python\Python314\python.exe
+      -> Detected locally
+  [Backend Runtimes] Go (Golang) | Path: C:\Program Files\Go\bin\go.exe
+      -> Detected locally
+  [Backend Runtimes] C# / .NET SDK | Path: C:\Users\Admin\AppData\Local\Microsoft\dotnet\dotnet.exe
+      -> SDKs: 8.0.428 [C:\Users\Admin\AppData\Local\Microsoft\dotnet\sdk]
+  [Backend Runtimes] PHP 8.4 | Path: C:\Users\Admin\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\php.exe
+      -> Detected locally
+  [Package Managers] Composer (PHP) | Path: C:\Users\Admin\AppData\Local\Microsoft\WinGet\Packages\PHP.PHP.8.4_Microsoft.Winget.Source_8wekyb3d8bbwe\composer.bat
+      -> Composer ready
+  [Core Languages] HTML5 & CSS3
+      -> Supported natively by browser + VS Code + Live Server
+  [Core Languages] JavaScript (ES2024+) | Path: C:\Program Files\nodejs\node.exe
+      -> Provided by Node.js runtime + browser
+  [Core Languages] SQL (SQLite / Postgres / MySQL)
+      -> Built-in Python sqlite3 + Docker PostgreSQL/MySQL stack
+  [Server / Terminal] Bash / Shell Scripting (Git Bash) | Path: C:\Program Files\Git\bin\bash.exe
+      -> Git Bash shell ready
+  [Version Control] Git | Path: C:\Program Files\Git\cmd\git.exe
+      -> Detected locally
+  [Version Control] GitHub CLI (gh) | Path: C:\Program Files\GitHub CLI\gh.exe
+      -> Detected locally
+  [Version Control] GitLab CLI (glab) | Path: C:\Users\Admin\AppData\Local\Programs\glab\glab.exe
+      -> Detected locally
+  [IDEs & Editors] Visual Studio Code | Path: C:\Users\Admin\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd
+      -> Detected locally
+  [IDEs & Editors] Cursor | Path: C:\Users\Admin\AppData\Local\Programs\cursor\resources\app\bin\cursor.cmd
+      -> Detected locally
+  [IDEs & Editors] JetBrains Toolbox | Path: C:\Users\Admin\AppData\Local\JetBrains\Toolbox\bin\jetbrains-toolbox.exe
+      -> Detected locally
+  [Package Managers] npm | Path: C:\Program Files\nodejs\npm.cmd
+      -> 11.20.0
+  [Package Managers] Yarn
+      -> npm global (yarn)
+  [Package Managers] pnpm
+      -> npm global (pnpm)
+  [Package Managers] Vite
+      -> npm global (vite)
+  [Package Managers] Webpack + CLI
+      -> npm global (webpack)
+  [Package Managers] Webpack CLI
+      -> npm global (webpack-cli)
+  [Core Languages] TypeScript
+      -> npm global (typescript)
+  [Core Languages] ts-node
+      -> npm global (ts-node)
+  [Frontend Frameworks] Next.js CLI (create-next-app)
+      -> npm global (create-next-app)
+  [Frontend Frameworks] Angular CLI (@angular/cli)
+      -> npm global (@angular/cli)
+  [Frontend Frameworks] Vue CLI (create-vue)
+      -> npm global (create-vue)
+  [Frontend Frameworks] Tailwind CSS CLI
+      -> npm global (@tailwindcss/cli)
+  [Backend Frameworks] NestJS CLI (@nestjs/cli)
+      -> npm global (@nestjs/cli)
+  [Databases & ORMs] Prisma CLI
+      -> npm global (prisma)
+  [API & Testing Tools] Jest
+      -> npm global (jest)
+  [API & Testing Tools] Playwright
+      -> npm global (playwright)
+  [DevOps & Cloud] Vercel CLI
+      -> npm global (vercel)
+  [DevOps & Cloud] Netlify CLI
+      -> npm global (netlify-cli)
+  [Backend Frameworks] Django
+      -> Python pip package (django)
+  [Backend Frameworks] FastAPI
+      -> Python pip package (fastapi)
+  [Backend Frameworks] Uvicorn
+      -> Python pip package (uvicorn)
+  [Backend Frameworks] Pytest
+      -> Python pip package (pytest)
+  [Backend Frameworks] Laravel Installer | Path: C:\Users\Admin\AppData\Roaming\Composer\vendor\bin\laravel.bat
+      -> Global Composer package
+  [API & Testing Tools] Postman | Path: C:\Users\Admin\AppData\Local\Postman\Postman.exe
+      -> Detected locally
+  [DevOps & Cloud] Docker Desktop | Path: C:\Program Files\Docker\Docker\resources\bin\docker.exe
+      -> Detected locally
+  [DevOps & Cloud] Kubernetes (kubectl) | Path: C:\Program Files\Docker\Docker\resources\bin\kubectl.exe
+      -> Detected locally
+  [DevOps & Cloud] Nginx | Path: C:\Users\Admin\AppData\Local\Microsoft\WinGet\Packages\nginxinc.nginx_Microsoft.Winget.Source_8wekyb3d8bbwe\nginx-1.31.11\nginx.exe
+      -> Detected locally
+  [Learning Program] Full-Stack Learning Studio | Path: C:\Users\Admin\Desktop\Learnng\Install\learning-app
+      -> Dependencies ready
+  [Frameworks & ORMs] Express.js / Mongoose / Swagger Starter | Path: C:\Users\Admin\Desktop\Learnng\Install\templates\js-ts-node-express-nextjs\backend
+      -> Template packages ready
+  [Frontend Frameworks] React + Next.js + TypeScript Starter | Path: C:\Users\Admin\Desktop\Learnng\Install\templates\js-ts-node-express-nextjs\frontend
+      -> Frontend template packages ready
+  [API & Testing Tools] Cypress + Jest + Playwright Suite | Path: C:\Users\Admin\Desktop\Learnng\Install\templates\testing-suite
+      -> Testing packages ready
+
+--------------------------------------------------------------------------------
+3. CLOUD / WEB SERVICES (CLI & TEMPLATE INTEGRATED)
+--------------------------------------------------------------------------------
+  [Version Control] GitHub / GitLab / Bitbucket
+      -> Cloud hosting platforms configured via Git CLI, gh, glab, and HTTPS/SSH remotes
+  [DevOps & Cloud] GitHub Actions
+      -> Workflow templates generated in templates/github-actions + managed via gh CLI
+
+--------------------------------------------------------------------------------
+4. NOT INSTALLED / SKIPPED (WITH REASONS)
+--------------------------------------------------------------------------------
+  [IDEs & Editors] WebStorm
+      -> Skipped heavy IDE (-SkipHeavyIDEs); JetBrains Toolbox is available or run without -SkipHeavyIDEs
+  [IDEs & Editors] IntelliJ IDEA Community
+      -> Skipped heavy IDE (-SkipHeavyIDEs); JetBrains Toolbox is available or run without -SkipHeavyIDEs
+  [IDEs & Editors] PyCharm Community
+      -> Skipped heavy IDE (-SkipHeavyIDEs); JetBrains Toolbox is available or run without -SkipHeavyIDEs
+  [DevOps & Cloud] AWS CLI
+      -> Requires Administrator/UAC elevation (or use Docker Compose / run Start-FullStack-Setup.bat interactively as Admin)
+  [DevOps & Cloud] Linux (WSL2 Distro)
+      -> WSL2 engine available (Default Version 2); run 'wsl --install -d Ubuntu' as Admin to add Ubuntu, or use Git Bash
+  [Databases & ORMs] PostgreSQL 17
+      -> Requires Administrator/UAC elevation (or use Docker Compose / run Start-FullStack-Setup.bat interactively as Admin)
+  [Databases & ORMs] MySQL
+      -> Requires Administrator/UAC elevation (or use Docker Compose / run Start-FullStack-Setup.bat interactively as Admin)
+  [Databases & ORMs] MongoDB Server
+      -> Requires Administrator/UAC elevation (or use Docker Compose / run Start-FullStack-Setup.bat interactively as Admin)
+  [Databases & ORMs] Redis (Memurai)
+      -> Requires Administrator/UAC elevation (or use Docker Compose / run Start-FullStack-Setup.bat interactively as Admin)
+
+--------------------------------------------------------------------------------
+5. ERRORS ENCOUNTERED
+--------------------------------------------------------------------------------
+  [API & Testing Tools] Insomnia
+      -> winget install timed out after 300s (Insomnia.Insomnia)
+
+--------------------------------------------------------------------------------
+6. LIVE RUNTIME COMMAND VERIFICATION (2026-12-14 23:57:14)
+--------------------------------------------------------------------------------
+  [OK]      Node.js -> v26.12.1
+  [OK]      npm -> 11.20.0
+  [OK]      Yarn -> 1.22.22
+  [OK]      pnpm -> 12.29.0
+  [OK]      TypeScript -> Version 7.0.2
+  [OK]      Vite -> vite/8.4.3 win32-x64 node-v26.12.1
+  [OK]      Webpack CLI -> ────────────────────────────────────────────────────────────────────────
+  [OK]      Next.js CLI -> 16.5.1
+  [OK]      Angular CLI -> _                      _                 ____ _     ___
+  [OK]      NestJS CLI -> 12.0.15
+  [OK]      Prisma CLI -> 8.0.0-rc.43
+  [OK]      Jest -> 30.5.2
+  [OK]      Playwright -> Version 1.66.0
+  [OK]      Vercel CLI -> vercel.cmd : Vercel CLI 69.1.0 (native)
+  [OK]      Netlify CLI -> netlify-cli/27.29.0 win32-x64 node-v26.12.1
+  [OK]      Python -> Python 3.14.10
+  [OK]      Django -> 6.1.4
+  [OK]      FastAPI -> 0.168.0
+  [OK]      Go -> go version go1.27.4 windows/amd64
+  [OK]      C# / .NET SDK -> 8.0.428 [C:\Users\Admin\AppData\Local\Microsoft\dotnet\sdk]
+  [OK]      Java -> java.exe : openjdk version "21.0.13.1" 2026-11-17 LTS
+  [OK]      PHP -> PHP 8.4.28 (cli) (built: Nov 18 2026 00:57:03) (ZTS Visual C++ 2022 x64)
+  [OK]      Composer -> Composer version 2.11.4 2026-12-09 16:36:26
+  [OK]      Git -> git version 2.56.1.windows.2
+  [OK]      GitHub CLI -> gh version 2.106.1 (2026-12-04)
+  [OK]      GitLab CLI -> glab 1.139.0 (98e158f)
+  [OK]      Docker -> Docker version 29.10.1, build c48360f
+  [OK]      Kubernetes (kubectl) -> Client Version: v1.36.1
+  [OK]      Nginx -> nginx.exe : nginx version: nginx/1.31.11
+  [MISSING] AWS CLI -> Not found in PATH
+  [OK]      VS Code -> 1.149.1
+  [MISSING] PostgreSQL (psql) -> Not found in PATH
+  [MISSING] MySQL -> Not found in PATH
+  [MISSING] MongoDB (mongod) -> Not found in PATH
+

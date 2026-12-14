@@ -1,0 +1,15 @@
+node_modules/
+tools/
+releases/
+workspaces/
+learning-app/data/
+.next/
+dist/
+.gradle/
+build/
+.env
+.env.*
+*.log
+*.tmp
+verification_report.json
+install_report.json

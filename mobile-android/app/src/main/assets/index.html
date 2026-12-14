@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StackForge Mobile</title>
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0b1120; color: #f1f5f9; padding: 16px; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    h1 { font-size: 20px; margin: 0; color: #38bdf8; }
+    select, textarea, button { width: 100%; border-radius: 10px; border: 1px solid #334155; padding: 10px; font-size: 14px; margin-bottom: 10px; box-sizing: border-box; }
+    select, textarea { background: #111827; color: #f1f5f9; }
+    textarea { min-height: 170px; font-family: monospace; }
+    button { background: #2563eb; color: #fff; font-weight: 700; border: none; }
+    pre { background: #060b16; border: 1px solid #334155; border-radius: 10px; padding: 12px; color: #a7f3d0; white-space: pre-wrap; min-height: 80px; }
+    .card { background: #111827; border: 1px solid #273549; border-radius: 12px; padding: 14px; margin-bottom: 14px; }
+    p { font-size: 13px; color: #94a3b8; line-height: 1.5; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>StackForge Android</h1>
+    <span style="font-size:12px;color:#22c55e;">Offline + Termux Ready</span>
+  </div>
+  <div class="card">
+    <select id="topic"></select>
+    <p id="summary"></p>
+    <textarea id="code"></textarea>
+    <button onclick="runSnippet()">Run JavaScript / Preview Live</button>
+    <pre id="out">Output will appear here...</pre>
+  </div>
+  <div class="card">
+    <strong>Full Server Mode (Termux):</strong>
+    <p>Run <code>bash scripts/install_termux.sh</code> inside Termux to unlock Python, Go, PHP, SQL, and Bash live runners at <code>http://localhost:4545</code>.</p>
+  </div>
+  <script>
+    const lessons = [
+      { title: "JavaScript ES2024+", summary: "Modern async/await & functional pipelines", code: "const stack = ['React', 'Next.js', 'Express', 'PostgreSQL'];\nreturn stack.map((s, i) => `${i+1}. ${s}`).join('\\n');" },
+      { title: "TypeScript & React", summary: "Typed components & state hooks", code: "const state = { count: 1, framework: 'Next.js 15' };\nreturn JSON.stringify(state, null, 2);" },
+      { title: "SQL & Databases", summary: "PostgreSQL, MySQL, MongoDB, Redis & Prisma", code: "const schema = 'SELECT id, name FROM developers ORDER BY id;';\nreturn 'Prepared SQL: ' + schema;" },
+      { title: "DevOps & Docker", summary: "Docker Compose, Kubernetes, Nginx & GitHub Actions", code: "return ['docker compose up -d', 'kubectl get pods', 'nginx -t'].join('\\n');" }
+    ];
+    const sel = document.getElementById("topic");
+    lessons.forEach((l, i) => {
+      const o = document.createElement("option");
+      o.value = i; o.textContent = l.title; sel.appendChild(o);
+    });
+    function load(i) {
+      document.getElementById("summary").textContent = lessons[i].summary;
+      document.getElementById("code").value = lessons[i].code;
+    }
+    sel.addEventListener("change", () => load(Number(sel.value)));
+    function runSnippet() {
+      try {
+        const fn = new Function(document.getElementById("code").value);
+        const res = fn();
+        document.getElementById("out").textContent = res !== undefined ? String(res) : "Executed OK";
+      } catch (e) {
+        document.getElementById("out").textContent = "Error: " + e.message;
+      }
+    }
+    load(0);
+  </script>
+</body>
+</html>

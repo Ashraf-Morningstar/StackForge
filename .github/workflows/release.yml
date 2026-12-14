@@ -1,0 +1,85 @@
+name: StackForge Cross-Platform Release
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Learning Studio dependencies
+        working-directory: learning-app
+        run: npm install --no-audit --no-fund
+      - name: Verify syntax and smoke test Learning Studio
+        working-directory: learning-app
+        run: |
+          node --check server.js
+          node --check public/app.js
+          node --check public/sw.js
+          node -e "const fs=require('fs'); const c=JSON.parse(fs.readFileSync('curriculum.json','utf8')); if(!c.categories||c.categories.length<11) process.exit(1); console.log('Curriculum categories:', c.categories.length);"
+
+  build-android-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Accept Android SDK licenses and build APK
+        working-directory: mobile-android
+        run: |
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          gradle assembleDebug --no-daemon
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stackforge-android-apk
+          path: mobile-android/app/build/outputs/apk/debug/app-debug.apk
+
+  package-release:
+    needs: [build-and-test, build-android-apk]
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: stackforge-android-apk
+          path: releases
+      - name: Package cross-platform archives and checksums
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}".TrimStart('v')
+          if (-not $tag -or $tag -eq "main") { $tag = "1.0.0" }
+          if (Test-Path "releases/app-debug.apk") {
+            Move-Item "releases/app-debug.apk" "releases/StackForge-v$tag-android.apk" -Force
+          }
+          ./scripts/build_releases.ps1 -Version "$tag"
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            releases/*.zip
+            releases/*.tar.gz
+            releases/*.apk
+            releases/SHA256SUMS.txt
