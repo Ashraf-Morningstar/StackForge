@@ -68,3 +68,5 @@ Get-ChildItem $ReleasesDir -File | Where-Object { $_.Name -ne "SHA256SUMS.txt" }
 
 Write-Host "Built release artifacts in $ReleasesDir" -ForegroundColor Green
 Get-ChildItem $ReleasesDir -File | Select-Object Name, Length | Format-Table -AutoSize
+$global:LASTEXITCODE = 0
+exit 0
