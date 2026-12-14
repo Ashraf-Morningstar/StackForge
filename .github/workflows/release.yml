@@ -41,14 +41,16 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: "8.10.2"
       - name: Accept Android SDK licenses and build APK
         working-directory: mobile-android
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          SDKMGR=$(command -v sdkmanager || ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager 2>/dev/null | head -n 1)
+          if [ -n "$SDKMGR" ]; then
+            yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
+          fi
           gradle assembleDebug --no-daemon
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
